@@ -6,9 +6,8 @@
 - **Sujet :** Sujet 1 – CTF (Capture The Flag)
 - **Groupe :** Console, Yagmur, Janushka
 
----
 
-## 10.1 – Présentation du projet, contexte et objectifs
+## Présentation du projet
 
 Dans le cadre de ce projet, nous avons imaginé une plateforme destinée à faciliter l'organisation de compétitions CTF (*Capture The Flag*).
 
@@ -30,9 +29,7 @@ L'objectif est de disposer d'une base de données cohérente qui centralise la g
 
 ---
 
-## 10.2 – Principales règles de gestion
-
-Pour assurer le bon fonctionnement de la plateforme, nous avons défini plusieurs règles de gestion.
+## Principales règles de gestion
 
 ### Participants
 
@@ -101,7 +98,7 @@ Les équipes disqualifiées sont exclues du classement.
 
 ---
 
-## 10.3 – Choix de modélisation et justifications
+## Choix de modélisation et justifications
 
 Certains choix de conception méritent d'être expliqués, car ils permettent de garder une base de données claire et cohérente.
 
@@ -167,25 +164,25 @@ Pour départager deux équipes ayant le même score, nous utilisons le moment o�
 
 ---
 
-## 10.4 – Respect de la 3FN et contraintes d'intégrité supplémentaires
+## Respect de la troisième forme normale (3FN) et contraintes d'intégrité
 
 ### Respect des formes normales
 
 Nous avons conçu notre modèle en respectant les trois premières formes normales (3FN).
 
-**1FN – Première forme normale**
+**Première forme normale (1FN)**
 
 Toutes les colonnes contiennent des valeurs atomiques : aucune colonne ne contient de liste ou de groupe de valeurs.
 
 Chaque table possède une clé primaire. Les relations multiples, comme les adhésions, les inscriptions, les soumissions et les déblocages d'indices, sont représentées séparément.
 
-**2FN – Deuxième forme normale**
+**Deuxième forme normale (2FN)**
 
 Dans les tables possédant une clé primaire composée, chaque attribut dépend de l'ensemble de la clé.
 
 Par exemple, la date d'inscription dépend du couple formé par l'équipe et l'événement, et non uniquement de l'un des deux.
 
-**3FN – Troisième forme normale**
+**Troisième forme normale (3FN)**
 
 Aucun attribut non-clé ne doit dépendre d'un autre attribut non-clé.
 
@@ -255,7 +252,7 @@ Le résultat d'une soumission est déterminé en comparant l'empreinte du flag p
 
 ---
 
-## 10.5 – Améliorations possibles et répartition du travail
+## Améliorations possibles et répartition du travail
 
 ### Pistes d'amélioration
 
@@ -291,11 +288,12 @@ Le README a été préparé par Console et relu par l'ensemble du groupe.
 
 ---
 
-## 10.6 – Modèle conceptuel de données (MCD)
+## Modèle conceptuel de données (MCD)
 
 Après avoir défini les différentes entités, associations et règles de gestion, nous avons regroupé notre travail dans un MCD réalisé avec Looping.
 
 Ce schéma représente l'organisation de notre base de données ainsi que les relations entre les participants, les équipes, les événements, les épreuves, les soumissions et les indices.
+
 
 <img width="849" height="403" alt="etape 9" src="https://github.com/user-attachments/assets/fae99115-4113-43a3-914a-431fff51810c" />
 

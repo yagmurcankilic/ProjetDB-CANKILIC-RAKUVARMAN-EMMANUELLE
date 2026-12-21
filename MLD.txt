@@ -1,0 +1,46 @@
+MLD - Plateforme CTF
+
+PARTICIPANT (id_participant, pseudo, email, mot_de_passe_hache, date_inscription, pays)
+JOUEUR (#id_participant)
+ORGANISATEUR (#id_participant)
+EQUIPE (id_equipe, nom_equipe, #id_createur, #id_capitaine)
+ADHESION (id_adhesion, date_adhesion, date_depart, #id_equipe, #id_joueur)
+EVENEMENT (id_evenement, nom_evenement, description, date_heure_debut, date_heure_fin, #id_organisateur)
+S_INSCRIT (#id_equipe, #id_evenement, date_inscription_evt, date_disqualification, motif_disqualification)
+DOMAINE (id_domaine, nom_domaine)
+EPREUVE (id_epreuve, titre, enonce, difficulte, points, flag_hache, #id_evenement, #id_domaine, #id_organisateur)
+INDICE (id_indice, texte, cout_points, #id_epreuve)
+DEBLOQUE (#id_equipe, #id_indice, date_deblocage)
+SOUMISSION (id_soumission, date_heure, flag_propose, resultat, #id_joueur, #id_epreuve, #id_equipe)
+
+Cles primaires : premier attribut de chaque relation (id_...) ;
+pour JOUEUR et ORGANISATEUR : id_participant ;
+pour S_INSCRIT : (id_equipe, id_evenement) ; pour DEBLOQUE : (id_equipe, id_indice).
+
+Cles etrangeres :
+JOUEUR.id_participant           -> PARTICIPANT.id_participant
+ORGANISATEUR.id_participant     -> PARTICIPANT.id_participant
+EQUIPE.id_createur              -> JOUEUR.id_participant
+EQUIPE.id_capitaine             -> JOUEUR.id_participant
+ADHESION.id_equipe              -> EQUIPE.id_equipe
+ADHESION.id_joueur              -> JOUEUR.id_participant
+EVENEMENT.id_organisateur       -> ORGANISATEUR.id_participant
+S_INSCRIT.id_equipe             -> EQUIPE.id_equipe
+S_INSCRIT.id_evenement          -> EVENEMENT.id_evenement
+EPREUVE.id_evenement            -> EVENEMENT.id_evenement
+EPREUVE.id_domaine              -> DOMAINE.id_domaine
+EPREUVE.id_organisateur         -> ORGANISATEUR.id_participant
+INDICE.id_epreuve               -> EPREUVE.id_epreuve
+DEBLOQUE.id_equipe              -> EQUIPE.id_equipe
+DEBLOQUE.id_indice              -> INDICE.id_indice
+SOUMISSION.id_joueur            -> JOUEUR.id_participant
+SOUMISSION.id_epreuve           -> EPREUVE.id_epreuve
+SOUMISSION.id_equipe            -> EQUIPE.id_equipe
+
+Contraintes d'unicite :
+PARTICIPANT.pseudo, PARTICIPANT.email, EQUIPE.nom_equipe, DOMAINE.nom_domaine,
+EQUIPE.id_capitaine (un joueur est capitaine d'au plus une equipe).
+
+Attributs facultatifs :
+PARTICIPANT.pays, ADHESION.date_depart,
+S_INSCRIT.date_disqualification, S_INSCRIT.motif_disqualification.

@@ -2,7 +2,7 @@
 
 ## Informations sur le projet
 
-- **Module :** XT1107 – Bases de données 1
+- **Module :** XTI107 – Bases de données 1
 - **Sujet :** Sujet 1 – CTF (Capture The Flag)
 - **Groupe :** Console, Yagmur, Janushka
 
@@ -296,5 +296,45 @@ Ce schéma représente l'organisation de notre base de données ainsi que les re
 
 
 <img width="849" height="403" alt="etape 9" src="https://github.com/user-attachments/assets/fae99115-4113-43a3-914a-431fff51810c" />
+
+### MCD corrigé (partie 2)
+
+Avant de passer au MLD, nous avons corrigé le MCD : les noms d'attributs ont été nettoyés (suppression du préfixe « a » ajouté par erreur), l'unicité de `nom_equipe` a été rétablie et l'association `ATTACHEO` a été renommée `ATTACHE_A`. La structure du modèle (entités, associations et cardinalités) est inchangée.
+
+![MCD corrigé](MCD_final.png)
+
+---
+
+## Modèle logique de données (MLD)
+
+Le MLD a été obtenu à partir du MCD en appliquant les règles de transformation. Les clés primaires sont soulignées et les clés étrangères sont précédées de `#`.
+
+- **PARTICIPANT** (<u>id_participant</u>, pseudo, email, mot_de_passe_hache, date_inscription, pays)
+- **JOUEUR** (<u>#id_participant</u>)
+- **ORGANISATEUR** (<u>#id_participant</u>)
+- **EQUIPE** (<u>id_equipe</u>, nom_equipe, #id_createur, #id_capitaine)
+- **ADHESION** (<u>id_adhesion</u>, date_adhesion, date_depart, #id_equipe, #id_joueur)
+- **EVENEMENT** (<u>id_evenement</u>, nom_evenement, description, date_heure_debut, date_heure_fin, #id_organisateur)
+- **S_INSCRIT** (<u>#id_equipe</u>, <u>#id_evenement</u>, date_inscription_evt, date_disqualification, motif_disqualification)
+- **DOMAINE** (<u>id_domaine</u>, nom_domaine)
+- **EPREUVE** (<u>id_epreuve</u>, titre, enonce, difficulte, points, flag_hache, #id_evenement, #id_domaine, #id_organisateur)
+- **INDICE** (<u>id_indice</u>, texte, cout_points, #id_epreuve)
+- **DEBLOQUE** (<u>#id_equipe</u>, <u>#id_indice</u>, date_deblocage)
+- **SOUMISSION** (<u>id_soumission</u>, date_heure, flag_propose, resultat, #id_joueur, #id_epreuve, #id_equipe)
+
+### Règles de transformation appliquées
+
+- **Entités :** chaque entité devient une table, et son identifiant devient la clé primaire.
+- **Spécialisation (XT) :** JOUEUR et ORGANISATEUR deviennent des tables dont la clé primaire est aussi une clé étrangère vers PARTICIPANT. Les autres tables font référence à JOUEUR ou à ORGANISATEUR, ce qui garantit que seul un participant ayant le bon rôle peut, par exemple, créer une équipe ou un événement.
+- **Associations 1,1 – 0,N / 1,N :** la clé de l'entité côté 0,N ou 1,N migre comme clé étrangère dans la table côté 1,1 (par exemple `id_evenement` dans EPREUVE, `id_epreuve` dans INDICE).
+- **CREE et EST_CAPITAINE :** les deux associations relient EQUIPE et JOUEUR. Elles donnent deux clés étrangères distinctes, `id_createur` et `id_capitaine`. Comme un joueur est capitaine d'au plus une équipe (cardinalité 0,1), `id_capitaine` est unique.
+- **Associations N,N :** S_INSCRIT et DEBLOQUE deviennent des tables dont la clé primaire est composée des deux clés étrangères. Leurs attributs (dates, motif) y sont placés.
+
+### Contraintes d'unicité et attributs facultatifs
+
+- Uniques : `PARTICIPANT.pseudo`, `PARTICIPANT.email`, `EQUIPE.nom_equipe`, `DOMAINE.nom_domaine`, `EQUIPE.id_capitaine`.
+- Facultatifs : `PARTICIPANT.pays`, `ADHESION.date_depart`, `S_INSCRIT.date_disqualification`, `S_INSCRIT.motif_disqualification`.
+
+Le MLD est également disponible au format texte dans le fichier `MLD.txt`.
 
 

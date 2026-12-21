@@ -1,0 +1,46 @@
+ADHESION: id_adhesion, date_adhesion, date_depart
+ACCUEILLE, 11 ADHESION, 1N EQUIPE
+:
+DEBLOQUE, 0N EQUIPE, 0N INDICE: date_deblocage
+INDICE: id_indice, texte, cout_points
+ATTACHE_A, 11 INDICE, 0N EPREUVE
+:
+:
+
+ADHERE, 11 ADHESION, 0N JOUEUR
+EQUIPE: id_equipe, 1_nom_equipe
+S_INSCRIT, 0N EQUIPE, 0N EVENEMENT: date_inscription_evt, date_disqualification, motif_disqualification
+EVENEMENT: id_evenement, nom_evenement, description, date_heure_debut, date_heure_fin
+APPARTIENT_EVT, 1N EVENEMENT, 11 EPREUVE
+EPREUVE: id_epreuve, titre, enonce, difficulte, points, flag_hache
+RELEVE_DE, 11 EPREUVE, 0N DOMAINE
+DOMAINE: id_domaine, 1_nom_domaine
+
+:
+CREE, 11 EQUIPE, 0N JOUEUR
+EST_CAPITAINE, 11 EQUIPE, 01 JOUEUR
+POUR_EQUIPE, 11 SOUMISSION, 0N EQUIPE
+CREE_EVT, 11 EVENEMENT, 0N ORGANISATEUR
+CREE_EPREUVE, 11 EPREUVE, 0N ORGANISATEUR
+CONCERNE, 11 SOUMISSION, 0N EPREUVE
+:
+
+:
+JOUEUR: 
+:
+SOUMET, 11 SOUMISSION, 0N JOUEUR
+:
+:
+SOUMISSION: id_soumission, date_heure, flag_propose, resultat
+:
+
+:
+:
+PARTICIPANT: id_participant, 1_pseudo, 2_email, mot_de_passe_hache, date_inscription, pays
+:
+:
+ORGANISATEUR: 
+:
+:
+
+/XT\ PARTICIPANT -> JOUEUR, ORGANISATEUR

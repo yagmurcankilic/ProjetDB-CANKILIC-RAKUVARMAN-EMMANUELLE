@@ -337,4 +337,27 @@ Le MLD a été obtenu à partir du MCD en appliquant les règles de transformati
 
 Le MLD est également disponible au format texte dans le fichier `MLD.txt`.
 
+---
+
+## Implémentation SQL, Requêtes et Tests (Partie 2)
+
+### Environnement de validation
+- **SGBD :** MySQL Community Server 8.0.40 (`ctfdb`)
+- **Outil :** MySQL Workbench
+
+### Fichiers SQL fournis
+- `1_creation.sql` : création du schéma `ctfdb`, des tables, clés primaires/étrangères et contraintes (`CHECK`, `UNIQUE`, PK composites).
+- `2_insert.sql` : jeu de données de test (5 participants, 3 équipes, 3 épreuves, 2 indices, 1 déblocage, 6 soumissions).
+- `3_requetes.sql` : contrôles de cohérence, classement par événement (avec exclusion des équipes disqualifiées et départage par date de validation), statistiques par domaine et taux de réussite.
+- `4_tests.sql` : tests de non-régression et violations volontaires de contraintes.
+
+### Résultats de validation
+- **Contrôles de cohérence :** 0 soumission hors fenêtre temporelle et 0 équipe non inscrite.
+- **Classement (CTF Winter 2026) :**
+  1. **NullPointers** — 400 pts (0 pt d'indices)
+  2. **RootBreakers** — 330 pts (350 pts − 20 pts d'indices)
+  - *ByteWolves* exclu du classement (disqualifié).
+- **Tests de contraintes :** violation `CHECK` confirmée (`Error 3819: Check constraint 'epreuve_chk_1' is violated` sur `difficulte`) ; les cas `UNIQUE` et clé primaire composite sont inclus dans `4_tests.sql`.
+
+
 
